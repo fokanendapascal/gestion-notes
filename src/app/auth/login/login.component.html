@@ -1,0 +1,24 @@
+<!-- features/auth/pages/login/login.page.html -->
+<div class="max-w-md mx-auto mt-20 p-6 bg-white rounded-2xl shadow">
+  <h2 class="text-2xl font-bold mb-4">Connexion</h2>
+  <form (ngSubmit)="login()">
+    <input [(ngModel)]="authRequest.email" name="email" type="email"
+           placeholder="Email" class="w-full mb-3 p-2 border rounded" required />
+    <input [(ngModel)]="authRequest.motDePasse" name="motDePasse" type="password"
+           placeholder="Mot de passe" class="w-full mb-3 p-2 border rounded" required />
+
+    <button [disabled]="isLoading" class="w-full bg-blue-600 text-white p-2 rounded">
+      {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="text-red-500 mt-2">{{ errorMessage }}</div>
+  </form>
+  <a routerLink="/auth/reset-password" class="text-sm text-blue-500">Mot de passe oublié ?</a>
+</div>
+
+
+
+
+
+
+

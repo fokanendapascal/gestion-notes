@@ -1,0 +1,13 @@
+export * from './authentication.service';
+import { AuthenticationService } from './authentication.service';
+export * from './classes.service';
+import { ClassesService } from './classes.service';
+export * from './matieres.service';
+import { MatieresService } from './matieres.service';
+export * from './notes.service';
+import { NotesService } from './notes.service';
+export * from './releves.service';
+import { RelevesService } from './releves.service';
+export * from './utilisateurs.service';
+import { UtilisateursService } from './utilisateurs.service';
+export const APIS = [AuthenticationService, ClassesService, MatieresService, NotesService, RelevesService, UtilisateursService];

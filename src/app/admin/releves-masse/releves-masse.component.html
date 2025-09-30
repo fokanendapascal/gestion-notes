@@ -1,0 +1,16 @@
+<div class="p-4 border rounded shadow">
+    <h2 class="text-lg font-bold mb-4">Génération de relevés en masse</h2>
+
+    <label>ID Étudiant :</label>
+    <input type="number" [(ngModel)]="idEtudiant" class="border p-2 mb-2 block w-full"/>
+
+    <label>Email destinataire :</label>
+    <input type="email" [(ngModel)]="email" class="border p-2 mb-2 block w-full"/>
+
+    <button (click)="genererPdf()" class="bg-blue-500 text-white px-4 py-2 rounded mr-2">Générer PDF</button>
+    <button (click)="genererExcel()" class="bg-green-500 text-white px-4 py-2 rounded mr-2">Générer Excel</button>
+    <button (click)="envoyerParEmail()" class="bg-purple-500 text-white px-4 py-2 rounded">Envoyer par Email</button>
+
+    <p class="mt-4 text-sm text-gray-600">{{ message }}</p>
+</div>
+

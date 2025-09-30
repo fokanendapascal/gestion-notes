@@ -1,0 +1,6 @@
+<table class="min-w-full">
+    <thead><tr><th *ngFor="let c of columns">{{c}}</th></tr></thead>
+    <tbody>
+    <tr *ngFor="let r of rows"><td *ngFor="let c of columns">{{ r[c] }}</td></tr>
+    </tbody>
+</table>

@@ -1,0 +1,23 @@
+<div class="p-6">
+  <h1 class="text-3xl font-bold mb-6">Dashboard Teacher</h1>
+
+  <!-- Onglets -->
+  <div class="flex space-x-4 mb-6">
+    <button (click)="setTab('matieres')"
+            [ngClass]="{'bg-blue-600 text-white': activeTab==='matieres', 'bg-gray-200 text-gray-700': activeTab!=='matieres'}"
+            class="px-4 py-2 rounded hover:bg-blue-500">
+      Gestion des matières
+    </button>
+    <button (click)="setTab('notes')"
+            [ngClass]="{'bg-blue-600 text-white': activeTab==='notes', 'bg-gray-200 text-gray-700': activeTab!=='notes'}"
+            class="px-4 py-2 rounded hover:bg-blue-500">
+      Saisie des notes
+    </button>
+  </div>
+
+  <!-- Contenu -->
+  <div class="space-y-6">
+    <app-gestion-matieres *ngIf="activeTab === 'matieres'"></app-gestion-matieres>
+    <app-saisie-notes *ngIf="activeTab === 'notes'"></app-saisie-notes>
+  </div>
+</div>

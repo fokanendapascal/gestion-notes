@@ -1,0 +1,33 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+    <h1 class="text-2xl font-bold mb-4">Tableau de bord</h1>
+
+    <div class="mb-4 flex items-center gap-4">
+        <label for="semestre" class="font-medium">Filtrer par semestre :</label>
+        <select id="semestre" [(ngModel)]="selectedSemestre" (change)="filterSemestre(selectedSemestre)"
+                  class="border rounded px-2 py-1 bg-white">
+            <option [ngValue]="undefined">Tous</option>
+            <option [ngValue]="1">Semestre 1</option>
+            <option [ngValue]="2">Semestre 2</option>
+        </select>
+    </div>
+
+    <table class="min-w-full bg-white shadow rounded">
+        <thead class="bg-blue-500 text-white">
+        <tr>
+            <th class="px-4 py-2 text-left">Matière</th>
+            <th class="px-4 py-2 text-left">Note</th>
+            <th class="px-4 py-2 text-left">Coefficient</th>
+            <th class="px-4 py-2 text-left">Semestre</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let note of notes" class="border-b hover:bg-gray-100">
+            <td class="px-4 py-2">{{ note.matiere?.nom }}</td>
+            <td class="px-4 py-2">{{ note.valeur }}</td>
+            <td class="px-4 py-2">{{ note.matiere?.coefficient }}</td>
+            <td class="px-4 py-2">{{ note.semestre }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+

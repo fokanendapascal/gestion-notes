@@ -1,0 +1,26 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+  <h1 class="text-2xl font-bold mb-4">Profil</h1>
+
+  <div class="bg-white shadow rounded p-4 max-w-md">
+    <div class="mb-2">
+      <span class="font-medium">Nom:</span> {{ student?.nom }}
+    </div>
+    <div class="mb-2">
+      <span class="font-medium">Prénom:</span> {{ student?.prenom }}
+    </div>
+    <div class="mb-2">
+      <span class="font-medium">Email:</span> {{ student?.email }}
+    </div>
+    <div class="mb-2">
+      <span class="font-medium">Rôle:</span> {{ student?.role }}
+    </div>
+    <div class="mb-2" *ngIf="student?.matricule">
+      <span class="font-medium">Matricule:</span> {{ student?.matricule }}
+    </div>
+    <div class="mb-2" *ngIf="student?.specialite">
+      <span class="font-medium">Spécialité:</span> {{ student?.specialite }}
+    </div>
+  </div>
+</div>
+
+

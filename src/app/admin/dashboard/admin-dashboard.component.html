@@ -1,0 +1,38 @@
+<div class="p-6">
+  <h1 class="text-3xl font-bold mb-6 text-gray-800">Tableau de Bord Administrateur</h1>
+
+  <nav class="flex space-x-4 border-b border-gray-200 mb-6">
+
+    <a routerLink="/admin/gestion-comptes" routerLinkActive="border-indigo-600 text-indigo-600 font-semibold"
+       class="px-4 py-2 border-b-2 border-transparent text-gray-500 hover:border-gray-300">
+      Gestion des Comptes
+    </a>
+    <a routerLink="/admin/releves-masse" routerLinkActive="border-indigo-600 text-indigo-600 font-semibold"
+       class="px-4 py-2 border-b-2 border-transparent text-gray-500 hover:border-gray-300">
+      Relevés de Masse
+    </a>
+    <a routerLink="/admin/statistiques" routerLinkActive="border-indigo-600 text-indigo-600 font-semibold"
+       class="px-4 py-2 border-b-2 border-transparent text-gray-500 hover:border-gray-300">
+      Statistiques
+    </a>
+
+    <a routerLink="/admin/gestion-matieres" routerLinkActive="border-indigo-600 text-indigo-600 font-semibold"
+       class="px-4 py-2 border-b-2 border-transparent text-gray-500 hover:border-gray-300">
+      Gestion des Matières
+    </a>
+
+    <a routerLink="/admin/teacher-views/dashboard" routerLinkActive="border-green-600 text-green-600 font-semibold"
+       class="px-4 py-2 border-b-2 border-transparent text-gray-500 hover:border-gray-300">
+      Vues Enseignant
+    </a>
+
+    <a routerLink="/admin/student-views/dashboard" routerLinkActive="border-purple-600 text-purple-600 font-semibold"
+       class="px-4 py-2 border-b-2 border-transparent text-gray-500 hover:border-gray-300">
+      Vues Étudiant
+    </a>
+  </nav>
+
+  <router-outlet></router-outlet>
+</div>
+
+

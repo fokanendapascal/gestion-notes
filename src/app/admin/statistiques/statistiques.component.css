@@ -1,0 +1,11 @@
+.statistiques-container {
+  @apply max-w-7xl mx-auto;
+}
+
+.role-card {
+  @apply cursor-pointer;
+}
+
+.role-color {
+  @apply mb-2;
+}

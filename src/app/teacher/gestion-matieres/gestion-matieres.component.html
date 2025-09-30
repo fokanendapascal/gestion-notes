@@ -1,0 +1,89 @@
+<div class="max-w-4xl mx-auto p-4 sm:p-6 bg-white shadow-lg rounded-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Gestion des Matières</h2>
+
+  <div class="mb-8 p-4 border border-gray-200 rounded-lg">
+    <h3 class="text-xl font-semibold text-indigo-700 mb-4">{{ submitButtonText }}</h3>
+
+    <form [formGroup]="matiereForm" (ngSubmit)="onSubmit()" class="space-y-4">
+
+      <div>
+        <label for="nom" class="block text-sm font-medium text-gray-700">Nom de la Matière:</label>
+        <input id="nom" type="text" formControlName="nom"
+               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+               [ngClass]="{'border-red-500': matiereForm.get('nom')?.invalid && matiereForm.get('nom')?.touched}">
+        <div *ngIf="matiereForm.get('nom')?.invalid && matiereForm.get('nom')?.touched"
+             class="text-red-500 text-xs mt-1">
+          Le nom de la matière est requis.
+        </div>
+      </div>
+
+      <div>
+        <label for="coefficient" class="block text-sm font-medium text-gray-700">Coefficient (1-10):</label>
+        <input id="coefficient" type="number" formControlName="coefficient"
+               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+               min="1" max="10"
+               [ngClass]="{'border-red-500': matiereForm.get('coefficient')?.invalid && matiereForm.get('coefficient')?.touched}">
+        <div *ngIf="matiereForm.get('coefficient')?.invalid && matiereForm.get('coefficient')?.touched"
+             class="text-red-500 text-xs mt-1">
+          <span *ngIf="matiereForm.get('coefficient')?.errors?.['required']">Le coefficient est requis.</span>
+          <span *ngIf="matiereForm.get('coefficient')?.errors?.['min'] || matiereForm.get('coefficient')?.errors?.['max']">Le coefficient doit être entre 1 et 10.</span>
+        </div>
+      </div>
+
+      <div class="flex space-x-3 pt-2">
+        <button type="submit" [disabled]="matiereForm.invalid || isLoading"
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50">
+          <span *ngIf="!isLoading">{{ submitButtonText }}</span>
+          <span *ngIf="isLoading">Chargement...</span>
+        </button>
+        <button type="button" (click)="resetForm()" [disabled]="isLoading"
+                class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <hr class="my-6 border-gray-300">
+
+  <h3 class="text-xl font-semibold text-gray-700 mb-4">Liste des Matières ({{ matieres.length }})</h3>
+
+  <div *ngIf="isLoading && matieres.length === 0" class="text-center py-4 text-indigo-600">
+    <p>Chargement des données...</p>
+
+  </div>
+
+  <div *ngIf="!isLoading || matieres.length > 0" class="overflow-x-auto shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+    <table class="min-w-full divide-y divide-gray-300">
+      <thead class="bg-gray-50">
+      <tr>
+        <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">ID</th>
+        <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900">Nom</th>
+        <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Coefficient</th>
+        <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6">Actions</th>
+      </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 bg-white">
+      <tr *ngFor="let matiere of matieres" [class.bg-indigo-50]="matiereToEdit?.id === matiere.id">
+        <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ matiere.id }}</td>
+        <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">{{ matiere.nom }}</td>
+        <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ matiere.coefficient }}</td>
+        <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
+          <button (click)="editMatiere(matiere)" [disabled]="isLoading"
+                  class="text-indigo-600 hover:text-indigo-900 px-2 py-1 rounded border border-indigo-200 bg-indigo-50 disabled:opacity-50">
+            Éditer
+          </button>
+          <button (click)="deleteMatiere(matiere)" [disabled]="isLoading"
+                  class="text-red-600 hover:text-red-900 ml-2 px-2 py-1 rounded border border-red-200 bg-red-50 disabled:opacity-50">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="matieres.length === 0 && !isLoading">
+        <td colspan="4" class="text-center py-4 text-gray-500">Aucune matière enregistrée.</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

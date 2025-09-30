@@ -1,0 +1,58 @@
+<div class="p-4">
+  <h2 class="text-xl font-bold mb-4">Gestion des comptes</h2>
+
+  <!-- Barre de recherche -->
+  <div class="flex mb-4 gap-2">
+    <input type="text" [(ngModel)]="searchEmail" placeholder="Rechercher par email"
+           class="border p-2 flex-1 rounded" />
+    <button (click)="searchByEmail()" class="bg-blue-500 text-white px-4 py-2 rounded">Rechercher</button>
+  </div>
+
+  <!-- Formulaire -->
+  <form [formGroup]="form" (ngSubmit)="saveUser()" class="mb-6 grid grid-cols-2 gap-4">
+    <input formControlName="nom" placeholder="Nom" class="border p-2 rounded" />
+    <input formControlName="prenom" placeholder="Prénom" class="border p-2 rounded" />
+    <input formControlName="email" type="email" placeholder="Email" class="border p-2 rounded" />
+    <input formControlName="motDePasse" type="password" placeholder="Mot de passe" class="border p-2 rounded" *ngIf="!isEditing" />
+    <select formControlName="role" class="border p-2 rounded">
+      <option value="">-- Rôle --</option>
+      <option value="ADMIN">Admin</option>
+      <option value="TEACHER">Enseignant</option>
+      <option value="STUDENT">Étudiant</option>
+    </select>
+
+    <div class="col-span-2 flex gap-2">
+      <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">
+        {{ isEditing ? 'Modifier' : 'Ajouter' }}
+      </button>
+      <button type="button" (click)="cancelEdit()" class="bg-gray-400 text-white px-4 py-2 rounded" *ngIf="isEditing">
+        Annuler
+      </button>
+    </div>
+  </form>
+
+  <!-- Liste des utilisateurs -->
+  <table class="w-full border-collapse border">
+    <thead>
+    <tr class="bg-gray-200">
+      <th class="border p-2">Nom</th>
+      <th class="border p-2">Prénom</th>
+      <th class="border p-2">Email</th>
+      <th class="border p-2">Rôle</th>
+      <th class="border p-2">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let user of utilisateurs">
+      <td class="border p-2">{{ user.nom }}</td>
+      <td class="border p-2">{{ user.prenom }}</td>
+      <td class="border p-2">{{ user.email }}</td>
+      <td class="border p-2">{{ user.role }}</td>
+      <td class="border p-2 flex gap-2">
+        <button (click)="editUser(user)" class="bg-yellow-500 text-white px-2 py-1 rounded">Modifier</button>
+        <button (click)="deleteUser(user.id!)" class="bg-red-600 text-white px-2 py-1 rounded">Supprimer</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
